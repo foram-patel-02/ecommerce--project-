@@ -207,8 +207,8 @@ export default function AdminProducts() {
                   <td className="px-6 py-4">
                     <span
                       className={`px-2 py-1 rounded-xl text-xs font-medium ${product.isActive
-                          ? "bg-success/10 text-success"
-                          : "bg-muted/20 text-muted"
+                        ? "bg-success/10 text-success"
+                        : "bg-muted/20 text-muted"
                         }`}
                     >
                       {product.isActive ? "Active" : "Inactive"}

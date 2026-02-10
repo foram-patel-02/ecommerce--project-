@@ -11,6 +11,7 @@ const STORAGE_KEYS = {
   ORDERS: "ecommerce_orders",
   CART: "ecommerce_cart",
   WISHLIST: "ecommerce_wishlist",
+  FEEDBACKS: "ecommerce_feedbacks",
 };
 
 // Get item from localStorage

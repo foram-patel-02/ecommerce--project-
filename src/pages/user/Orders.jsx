@@ -6,6 +6,8 @@ import { getStorage, setStorage, STORAGE_KEYS } from "../../utils/storage";
 import PriceDisplay from "../../components/PriceDisplay";
 import { formatDate } from "../../utils/formatters";
 import EmptyState from "../../components/EmptyState";
+import OrderFeedbackForm from "../../components/OrderFeedbackForm";
+import StarRating from "../../components/StarRating";
 
 const STATUS_COLORS = {
   Placed: "bg-accentBlue/10 text-accentBlue",
@@ -39,6 +41,22 @@ export default function Orders() {
 
   const filteredOrders =
     filter === "all" ? orders : orders.filter((o) => o.status === filter);
+
+  const feedbacks = getStorage(STORAGE_KEYS.FEEDBACKS) || [];
+  const hasFeedback = (orderId) =>
+    feedbacks.some((f) => f.orderId === orderId);
+
+  const handleFeedbackSubmit = (data) => {
+    const list = getStorage(STORAGE_KEYS.FEEDBACKS) || [];
+    list.push({
+      ...data,
+      createdAt: new Date().toISOString(),
+    });
+    setStorage(STORAGE_KEYS.FEEDBACKS, list);
+    addToast("Thank you for your feedback!", "success");
+    const allOrders = getStorage(STORAGE_KEYS.ORDERS) || [];
+    setOrders(allOrders.filter((o) => o.userId === user?.id));
+  };
 
   const cancelOrder = (orderId) => {
     const allOrders = getStorage(STORAGE_KEYS.ORDERS) || [];
@@ -176,6 +194,27 @@ export default function Orders() {
                     >
                       Cancel Order
                     </button>
+                  )}
+                  {order.status === "Delivered" && !hasFeedback(order.id) && (
+                    <OrderFeedbackForm
+                      orderId={order.id}
+                      userId={order.userId}
+                      orderItems={order.items}
+                      onSubmit={handleFeedbackSubmit}
+                    />
+                  )}
+                  {order.status === "Delivered" && hasFeedback(order.id) && (
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <p className="text-sm text-success font-medium">Thanks for your feedback!</p>
+                      <div className="flex items-center gap-1 mt-1">
+                        <StarRating
+                          rating={
+                            (feedbacks.find((f) => f.orderId === order.id)?.rating) ?? 0
+                          }
+                          size="sm"
+                        />
+                      </div>
+                    </div>
                   )}
                 </div>
               )}

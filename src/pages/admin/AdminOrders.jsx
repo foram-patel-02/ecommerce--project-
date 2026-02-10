@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { getStorage, setStorage, STORAGE_KEYS } from "../../utils/storage";
 import { formatDate } from "../../utils/formatters";
+import StarRating from "../../components/StarRating";
 
 const STATUS_OPTIONS = ["Placed", "Shipped", "Delivered", "Cancelled"];
 const STATUS_COLORS = {
@@ -18,6 +19,7 @@ export default function AdminOrders() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [expandedOrderId, setExpandedOrderId] = useState(null);
 
   useEffect(() => {
     loadData();
@@ -35,6 +37,10 @@ export default function AdminOrders() {
     const u = users.find((user) => user.id === userId);
     return u?.name || u?.email || userId;
   };
+
+  const feedbacks = getStorage(STORAGE_KEYS.FEEDBACKS) || [];
+  const getOrderFeedback = (orderId) =>
+    feedbacks.find((f) => f.orderId === orderId);
 
   const filteredOrders = orders.filter(
     (o) =>
@@ -98,45 +104,119 @@ export default function AdminOrders() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {filteredOrders.map((order) => (
-                <tr key={order.id} className="hover:bg-surface/30 transition-colors">
-                  <td className="px-6 py-4 font-medium text-textDark">
-                    {order.id}
-                  </td>
-                  <td className="px-6 py-4 text-muted">
-                    {getUserName(order.userId)}
-                  </td>
-                  <td className="px-6 py-4 text-muted text-sm">
-                    {formatDate(order.createdAt)}
-                  </td>
-                  <td className="px-6 py-4 font-medium text-textDark">
-                    ₹{order.total?.toLocaleString("en-IN")}
-                  </td>
-                  <td className="px-6 py-4">
-                    <span
-                      className={`px-2 py-1 rounded-xl text-xs font-medium ${STATUS_COLORS[order.status] || "bg-muted/20 text-muted"
-                        }`}
-                    >
-                      {order.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <select
-                      value={order.status}
-                      onChange={(e) =>
-                        updateOrderStatus(order.id, e.target.value)
+              {filteredOrders.map((order) => {
+                const feedback = getOrderFeedback(order.id);
+                const isExpanded = expandedOrderId === order.id;
+                return (
+                  <Fragment key={order.id}>
+                    <tr
+                      className="hover:bg-surface/30 transition-colors cursor-pointer"
+                      onClick={() =>
+                        setExpandedOrderId(isExpanded ? null : order.id)
                       }
-                      className="px-3 py-1.5 border border-border rounded-xl text-sm bg-background"
                     >
-                      {STATUS_OPTIONS.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                </tr>
-              ))}
+                      <td className="px-6 py-4 font-medium text-textDark">
+                        {order.id}
+                      </td>
+                      <td className="px-6 py-4 text-muted">
+                        {getUserName(order.userId)}
+                      </td>
+                      <td className="px-6 py-4 text-muted text-sm">
+                        {formatDate(order.createdAt)}
+                      </td>
+                      <td className="px-6 py-4 font-medium text-textDark">
+                        ₹{order.total?.toLocaleString("en-IN")}
+                      </td>
+                      <td className="px-6 py-4">
+                        <span
+                          className={`px-2 py-1 rounded-xl text-xs font-medium ${STATUS_COLORS[order.status] || "bg-muted/20 text-muted"
+                            }`}
+                        >
+                          {order.status}
+                        </span>
+                      </td>
+                      <td
+                        className="px-6 py-4 text-right"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <select
+                          value={order.status}
+                          onChange={(e) =>
+                            updateOrderStatus(order.id, e.target.value)
+                          }
+                          className="px-3 py-1.5 border border-border rounded-xl text-sm bg-background"
+                        >
+                          {STATUS_OPTIONS.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
+                    </tr>
+                    {isExpanded && (
+                      <tr key={`${order.id}-detail`}>
+                        <td colSpan={6} className="px-6 py-4 bg-surface/20">
+                          <div className="space-y-4">
+                            <div>
+                              <p className="text-xs font-medium text-muted uppercase mb-2">
+                                Order Items
+                              </p>
+                              <div className="space-y-2">
+                                {order.items?.map((item) => (
+                                  <div
+                                    key={item.id}
+                                    className="flex justify-between text-sm text-textDark"
+                                  >
+                                    <span>
+                                      {item.name} × {item.quantity}
+                                    </span>
+                                    <span>
+                                      ₹
+                                      {(
+                                        item.price * item.quantity
+                                      ).toLocaleString("en-IN")}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                            {feedback && (
+                              <div className="mt-4 p-4 rounded-xl border border-border bg-white">
+                                <p className="text-xs font-medium text-muted uppercase mb-2">
+                                  Customer Feedback
+                                </p>
+                                <div className="flex items-center gap-2 mb-2">
+                                  <StarRating rating={feedback.rating} size="sm" />
+                                  <span className="text-xs text-muted">
+                                    Order: {feedback.orderId}
+                                  </span>
+                                </div>
+                                {feedback.feedbackText && (
+                                  <p className="text-sm text-textDark mt-2">
+                                    {feedback.feedbackText}
+                                  </p>
+                                )}
+                                {feedback.orderItems?.length > 0 && (
+                                  <p className="text-xs text-muted mt-2">
+                                    Products:{" "}
+                                    {feedback.orderItems
+                                      .map((i) => i.name)
+                                      .join(", ")}
+                                  </p>
+                                )}
+                                <p className="text-xs text-muted mt-1">
+                                  {formatDate(feedback.createdAt)}
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>
