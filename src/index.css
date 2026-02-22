@@ -12,7 +12,6 @@
   }
 }
 
-/* Skeleton loader animation - premium shimmer */
 @keyframes skeleton-shimmer {
   0% {
     background-position: -200% 0;
@@ -32,7 +31,6 @@
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
-/* Gold accent underline for active tabs */
 .gold-underline {
   @apply relative;
 }
@@ -43,7 +41,6 @@
   background: linear-gradient(90deg, #C8A24D, #E6C97A, #C8A24D);
 }
 
-/* Premium cursor on interactive elements */
 button,
 a,
 [role="button"],
@@ -51,17 +48,14 @@ a,
   cursor: pointer;
 }
 
-/* Gold accent only on hover/active - button hover gradient */
 .btn-gold-hover:hover {
   background: linear-gradient(90deg, #C8A24D, #E6C97A, #C8A24D);
 }
 
-/* Thin divider */
 .divider {
   @apply h-px bg-border/60;
 }
 
-/* Toast slide-down from top */
 @keyframes toast-slide-down {
   0% {
     transform: translateY(-100%);

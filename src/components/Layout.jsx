@@ -5,11 +5,6 @@ import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { useCurrency } from "../context/CurrencyContext";
 
-/**
- * Main layout - Midnight Ivory theme
- * Sticky header, transparent on scroll, Wishlist/Cart icons on right
- * User name only inside profile dropdown
- */
 export default function Layout({ children }) {
   const { user, logout, isAdmin } = useAuth();
   const { getCartCount } = useCart();
@@ -35,14 +30,12 @@ export default function Layout({ children }) {
 
   const isActive = (path) => location.pathname === path || location.pathname.startsWith(path + "/");
 
-  // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {/* Header - sticky, slightly transparent on scroll */}
       <header
         className={`sticky top-0 z-40 border-b transition-all duration-300 relative ${headerScrolled ? "bg-primary/95 backdrop-blur-sm border-white/10" : "bg-gradient-primary border-white/10"
           } shadow-soft`}
@@ -50,7 +43,6 @@ export default function Layout({ children }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 md:h-[72px]">
             <div className="flex items-center gap-3">
-              {/* Hamburger - tablet & mobile */}
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
                 className="md:hidden p-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 transition-all"
@@ -106,9 +98,7 @@ export default function Layout({ children }) {
               )}
             </nav>
 
-            {/* Right side: Currency toggle, Wishlist, Cart, Profile */}
             <div className="flex items-center gap-2 sm:gap-4">
-              {/* Currency Toggle */}
               <button
                 onClick={toggleCurrency}
                 className="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all text-sm font-medium"
@@ -117,7 +107,6 @@ export default function Layout({ children }) {
                 {currency === "INR" ? "₹" : "$"}
               </button>
 
-              {/* Wishlist and Cart - always visible for non-admin */}
               {!isAdmin && (
                 <>
                   <Link
@@ -245,15 +234,11 @@ export default function Layout({ children }) {
           </div>
         </div>
 
-        {/* Mobile/Tablet toggle menu - bg #1E293B */}
         <div
           className={`md:hidden absolute top-full left-0 right-0 overflow-hidden transition-all duration-300 ease-in-out ${menuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
             }`}
         >
-          <nav
-            className="bg-[#1E293B] border-b border-white/10 py-4 px-4"
-            style={{ backgroundColor: "#1E293B" }}
-          >
+          <nav className="bg-[#1E293B] border-b border-white/10 py-4 px-4">
             <div className="flex flex-col gap-1">
               <Link
                 to="/"
@@ -313,7 +298,6 @@ export default function Layout({ children }) {
 
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
       <footer className="bg-gradient-primary text-white mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

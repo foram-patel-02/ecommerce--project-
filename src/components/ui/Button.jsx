@@ -1,7 +1,3 @@
-/**
- * Button - Midnight Ivory theme
- * Gold accent on hover, smooth transitions
- */
 export default function Button({
   children,
   variant = "primary",

@@ -16,7 +16,6 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Initialize data on first load
   useEffect(() => {
     const products = getStorage(STORAGE_KEYS.PRODUCTS);
     const categories = getStorage(STORAGE_KEYS.CATEGORIES);
@@ -24,7 +23,6 @@ export const AuthProvider = ({ children }) => {
     if (!categories) setStorage(STORAGE_KEYS.CATEGORIES, initialCategories);
   }, []);
 
-  // Load user from localStorage on mount
   useEffect(() => {
     const savedAuth = getStorage(STORAGE_KEYS.AUTH);
     if (savedAuth) {
@@ -34,7 +32,6 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (email, password) => {
-    // Check admin credentials
     if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
       const adminUser = {
         id: "admin",
@@ -47,7 +44,6 @@ export const AuthProvider = ({ children }) => {
       return { success: true, role: "admin" };
     }
 
-    // Check normal users
     const users = getStorage(STORAGE_KEYS.USERS) || [];
     const foundUser = users.find((u) => u.email === email);
     if (foundUser) {

@@ -1,8 +1,5 @@
 import { useState } from "react";
 
-/**
- * Interactive 5-star rating - clickable with hover
- */
 export default function InteractiveStarRating({ value = 0, onChange }) {
   const [hover, setHover] = useState(0);
 

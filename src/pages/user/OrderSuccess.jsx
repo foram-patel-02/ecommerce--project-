@@ -5,9 +5,6 @@ import { getStorage, STORAGE_KEYS } from "../../utils/storage";
 import PriceDisplay from "../../components/PriceDisplay";
 import { formatDate } from "../../utils/formatters";
 
-/**
- * Order success - tick animation, confirmation message
- */
 export default function OrderSuccess() {
   const { orderId } = useParams();
   const [order, setOrder] = useState(null);
@@ -41,7 +38,6 @@ export default function OrderSuccess() {
   return (
     <Layout>
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        {/* Success tick animation */}
         <div
           className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8 transition-all duration-500 ${showTick ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}

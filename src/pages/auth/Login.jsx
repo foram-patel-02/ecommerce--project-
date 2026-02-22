@@ -4,10 +4,6 @@ import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import Layout from "../../components/Layout";
 
-/**
- * Login/Register - Premium minimal auth layout
- * Single UI for admin & user, role-based redirect
- */
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({

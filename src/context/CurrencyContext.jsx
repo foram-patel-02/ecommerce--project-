@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { getStorage, setStorage } from "../utils/storage";
 
 const CURRENCY_KEY = "ecommerce_currency";
-const INR_TO_USD = 1 / 83; // 1 USD = 83 INR
+const INR_TO_USD = 1 / 83;
 
 const CurrencyContext = createContext(null);
 

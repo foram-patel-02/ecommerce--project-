@@ -14,13 +14,11 @@ export const useWishlist = () => {
 export const WishlistProvider = ({ children }) => {
   const [wishlistItems, setWishlistItems] = useState([]);
 
-  // Load wishlist from localStorage on mount
   useEffect(() => {
     const saved = getStorage(STORAGE_KEYS.WISHLIST);
     if (saved) setWishlistItems(saved);
   }, []);
 
-  // Save wishlist to localStorage when it changes
   useEffect(() => {
     setStorage(STORAGE_KEYS.WISHLIST, wishlistItems);
   }, [wishlistItems]);

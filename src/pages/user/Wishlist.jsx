@@ -7,9 +7,6 @@ import PriceDisplay from "../../components/PriceDisplay";
 import EmptyState from "../../components/EmptyState";
 import Button from "../../components/ui/Button";
 
-/**
- * Wishlist page - Midnight Ivory theme
- */
 export default function Wishlist() {
   const { wishlistItems, removeFromWishlist, moveToCart } = useWishlist();
   const { addToCart } = useCart();

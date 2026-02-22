@@ -6,9 +6,6 @@ import { Bar } from "react-chartjs-2";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-/**
- * Admin dashboard - Total Users, Products, Orders, Sales + Revenue chart
- */
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
     users: 0,
@@ -34,7 +31,6 @@ export default function AdminDashboard() {
       sales: totalSales,
     });
 
-    // Revenue chart - last 6 months (mock by order date)
     const now = new Date();
     const months = [];
     const revenues = [];

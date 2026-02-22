@@ -14,13 +14,11 @@ export const useCart = () => {
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
-  // Load cart from localStorage on mount
   useEffect(() => {
     const saved = getStorage(STORAGE_KEYS.CART);
     if (saved) setCartItems(saved);
   }, []);
 
-  // Save cart to localStorage when it changes
   useEffect(() => {
     setStorage(STORAGE_KEYS.CART, cartItems);
   }, [cartItems]);

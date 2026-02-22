@@ -1,8 +1,5 @@
 import { Link } from "react-router-dom";
 
-/**
- * Empty state - premium layout with illustration + CTA
- */
 export default function EmptyState({
   title,
   description,

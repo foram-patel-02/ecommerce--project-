@@ -89,7 +89,6 @@ export default function AdminUsers() {
         <p className="text-center text-gray-500 py-8">No users yet. Users will appear when they register.</p>
       )}
 
-      {/* User Detail Modal */}
       {selectedUser && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl max-w-md w-full p-6">

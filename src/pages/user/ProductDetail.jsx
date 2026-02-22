@@ -10,11 +10,6 @@ import PriceDisplay from "../../components/PriceDisplay";
 import StarRating from "../../components/StarRating";
 import ProductCard from "../../components/ProductCard";
 
-/**
- * Product detail - Midnight Ivory theme
- * Large gallery (swipeable on mobile), sticky Add to Cart on mobile
- * Recommended products below
- */
 export default function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -58,7 +53,6 @@ export default function ProductDetail() {
     addToast("We'll notify you when this item is back in stock!");
   };
 
-  // Swipe for mobile
   const handleTouchStart = (e) => {
     touchStart.current = e.targetTouches[0].clientX;
   };
@@ -117,7 +111,6 @@ export default function ProductDetail() {
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Image Gallery - swipeable on mobile */}
           <div
             className="touch-pan-y"
             onTouchStart={handleTouchStart}
@@ -147,7 +140,6 @@ export default function ProductDetail() {
             )}
           </div>
 
-          {/* Product Info */}
           <div>
             <p className="text-sm text-muted mb-1">{product.category}</p>
             <h1 className="font-serif text-3xl font-semibold text-textDark mb-4">
@@ -248,7 +240,6 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* Recommended Products - below product details */}
         {recommended.length > 0 && (
           <div className="mt-16 pt-12 border-t border-border">
             <h2 className="font-serif text-xl font-semibold text-textDark mb-6">
@@ -262,7 +253,6 @@ export default function ProductDetail() {
           </div>
         )}
 
-        {/* Mobile Sticky Add to Cart Bar */}
         <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-border p-4 shadow-softHover z-30">
           <div className="flex items-center justify-between max-w-7xl mx-auto">
             <div>

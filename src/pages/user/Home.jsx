@@ -4,10 +4,6 @@ import Layout from "../../components/Layout";
 import ProductCard from "../../components/ProductCard";
 import { getStorage, STORAGE_KEYS } from "../../utils/storage";
 
-/**
- * Home page - Midnight Ivory theme
- * Hero with primary gradient, featured products, categories
- */
 export default function Home() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -23,7 +19,6 @@ export default function Home() {
 
   return (
     <Layout>
-      {/* Hero - primary gradient */}
       <div className="bg-gradient-primary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <h1 className="font-serif text-4xl md:text-5xl font-semibold mb-4">
@@ -42,7 +37,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Categories - compact, premium */}
       {categories.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <h2 className="font-serif text-xl font-semibold text-textDark inline-block">
@@ -66,7 +60,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* Featured Products */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h2 className="font-serif text-2xl font-semibold text-textDark mb-6">
           Featured Products

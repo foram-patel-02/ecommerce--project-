@@ -1,6 +1,3 @@
-/**
- * Loading spinner - Midnight Ivory theme
- */
 export default function LoadingSpinner({ size = "md" }) {
   const sizeClasses = {
     sm: "h-6 w-6 border-2",

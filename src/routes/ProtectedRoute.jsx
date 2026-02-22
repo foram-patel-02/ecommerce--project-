@@ -1,10 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-/**
- * Protected route - requires authentication
- * Redirects to login if not authenticated
- */
 export const ProtectedRoute = ({ children, adminOnly = false }) => {
   const { user, loading, isAdmin } = useAuth();
   const location = useLocation();

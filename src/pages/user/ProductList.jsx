@@ -5,10 +5,6 @@ import ProductCard from "../../components/ProductCard";
 import EmptyState from "../../components/EmptyState";
 import { getStorage, STORAGE_KEYS } from "../../utils/storage";
 
-/**
- * Product listing - Midnight Ivory theme
- * 5-6 cards per row desktop, search, filters, pagination
- */
 const SORT_OPTIONS = [
   { value: "latest", label: "Latest" },
   { value: "price-low", label: "Price: Low to High" },
@@ -55,7 +51,6 @@ export default function ProductList() {
         );
       }
     }
-    // Min–Max filter: apply ONLY when BOTH values are entered
     if (minPrice && maxPrice) {
       const min = Number(minPrice);
       const max = Number(maxPrice);
@@ -92,7 +87,6 @@ export default function ProductList() {
         </h1>
         <div className="h-px w-16 bg-gold mb-8" />
 
-        {/* Search & Filters - Desktop */}
         <div className="hidden lg:block bg-gradient-card rounded-xl shadow-card p-4 mb-8 border border-border/50">
           <div className="flex flex-col lg:flex-row gap-4 flex-wrap">
             <input
@@ -149,7 +143,6 @@ export default function ProductList() {
           </div>
         </div>
 
-        {/* Mobile: Search + Filter toggle */}
         <div className="lg:hidden space-y-4 mb-6">
           <input
             type="text"
@@ -169,7 +162,6 @@ export default function ProductList() {
           </button>
         </div>
 
-        {/* Mobile Filters Bottom Sheet */}
         {filtersOpen && (
           <div className="lg:hidden fixed inset-0 z-50">
             <div
@@ -267,7 +259,6 @@ export default function ProductList() {
               ))}
             </div>
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center gap-2 mt-12">
                 <button

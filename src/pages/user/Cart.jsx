@@ -6,9 +6,6 @@ import PriceDisplay from "../../components/PriceDisplay";
 import EmptyState from "../../components/EmptyState";
 import Button from "../../components/ui/Button";
 
-/**
- * Cart page - Midnight Ivory theme
- */
 export default function Cart() {
   const { cartItems, removeFromCart, updateQuantity, getCartTotal } = useCart();
   const { isAuthenticated } = useAuth();
@@ -133,7 +130,6 @@ export default function Cart() {
           </div>
         </div>
 
-        {/* Mobile sticky bottom */}
         <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-border p-4 shadow-softHover z-30">
           <div className="flex justify-between items-center max-w-7xl mx-auto">
             <div>

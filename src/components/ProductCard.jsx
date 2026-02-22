@@ -6,10 +6,6 @@ import { useToast } from "../context/ToastContext";
 import PriceDisplay from "./PriceDisplay";
 import StarRating from "./StarRating";
 
-/**
- * Product card - Midnight Ivory theme
- * Card gradient, gold on hover, soft shadows
- */
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
@@ -46,7 +42,6 @@ export default function ProductCard({ product }) {
   return (
     <Link to={`/products/${product.id}`} className="group block">
       <div className="bg-gradient-card rounded-xl shadow-card overflow-hidden hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-300 relative border border-border/50">
-        {/* Out of Stock badge */}
         {outOfStock && (
           <div className="absolute top-3 left-3 z-10">
             <span className="bg-danger text-white px-3 py-1.5 rounded-xl font-semibold text-xs shadow-sm">
@@ -55,7 +50,6 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        {/* Image - aspect-square, object-cover, fallback on error */}
         <div className="aspect-square bg-surface relative overflow-hidden">
           <img
             src={imgSrc}
@@ -63,7 +57,6 @@ export default function ProductCard({ product }) {
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             onError={() => setImgError(true)}
           />
-          {/* Wishlist button */}
           <button
             onClick={handleWishlist}
             className="absolute top-3 right-3 p-2 bg-white/95 rounded-xl shadow-soft hover:bg-gold/20 z-20 transition-all duration-300"
@@ -79,7 +72,6 @@ export default function ProductCard({ product }) {
           </button>
         </div>
 
-        {/* Content - divider between image & content */}
         <div className="p-4 border-t border-border/50">
           <p className="text-xs text-muted mb-1">{product.category}</p>
           <h3 className="font-serif font-semibold text-textDark truncate group-hover:text-primary transition-colors">

@@ -1,9 +1,6 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-/**
- * Admin layout - sidebar #0F172A, gold accent on active
- */
 export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();

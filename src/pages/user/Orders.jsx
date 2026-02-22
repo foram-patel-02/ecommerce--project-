@@ -108,7 +108,6 @@ export default function Orders() {
         </h1>
         <div className="h-px w-16 bg-gold mb-8" />
 
-        {/* Filters with gold underline on active */}
         <div className="flex gap-2 mb-6 flex-wrap border-b border-border pb-2">
           {FILTERS.map((f) => (
             <button

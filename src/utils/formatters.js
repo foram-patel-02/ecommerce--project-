@@ -1,8 +1,3 @@
-/**
- * Formatting utility functions
- */
-
-// Format price in Indian Rupees
 export const formatPrice = (amount) => {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -11,7 +6,6 @@ export const formatPrice = (amount) => {
   }).format(amount);
 };
 
-// Format date
 export const formatDate = (dateString) => {
   return new Date(dateString).toLocaleDateString("en-IN", {
     day: "numeric",
@@ -22,7 +16,6 @@ export const formatDate = (dateString) => {
   });
 };
 
-// Generate unique ID
 export const generateId = () => {
   return Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
 };

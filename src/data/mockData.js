@@ -1,12 +1,5 @@
-/**
- * Mock data for e-commerce frontend
- * All data is stored in localStorage for persistence
- */
-
-// Default product images (placeholder base64 or URLs)
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect fill='%23e5e7eb' width='200' height='200'/%3E%3Ctext fill='%239ca3af' font-size='18' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3ENo Image%3C/text%3E%3C/svg%3E";
 
-// Initial categories
 export const initialCategories = [
   { id: "cat1", name: "Electronics", slug: "electronics", isActive: true },
   { id: "cat2", name: "Fashion", slug: "fashion", isActive: true },
@@ -15,7 +8,6 @@ export const initialCategories = [
   { id: "cat5", name: "Books", slug: "books", isActive: true },
 ];
 
-// Initial products
 export const initialProducts = [
   {
     id: "prod1",
@@ -123,6 +115,5 @@ export const initialProducts = [
   },
 ];
 
-// Admin credentials (hardcoded)
 export const ADMIN_EMAIL = "admin@shop.com";
 export const ADMIN_PASSWORD = "Admin@123";

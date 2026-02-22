@@ -3,9 +3,6 @@ import Layout from "../../components/Layout";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 
-/**
- * Profile - Address management (add, edit, delete)
- */
 export default function Profile() {
   const { user, updateUserProfile, addAddress, editAddress, deleteAddress } =
     useAuth();
@@ -176,7 +173,6 @@ export default function Profile() {
             )}
           </div>
 
-          {/* Saved Addresses */}
           <div className="mt-10 pt-8 border-t border-border">
             <h3 className="font-serif font-semibold text-textDark mb-4">
               Saved Addresses

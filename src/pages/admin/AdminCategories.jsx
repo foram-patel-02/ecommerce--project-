@@ -3,9 +3,6 @@ import { getStorage, setStorage, STORAGE_KEYS } from "../../utils/storage";
 import { generateId } from "../../utils/formatters";
 import LoadingSpinner from "../../components/LoadingSpinner";
 
-/**
- * Admin categories - Midnight Ivory theme
- */
 const inputClass = "w-full px-4 py-2 border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary";
 
 export default function AdminCategories() {
@@ -102,9 +99,8 @@ export default function AdminCategories() {
                 <td className="px-6 py-4 text-muted">{cat.slug}</td>
                 <td className="px-6 py-4">
                   <span
-                    className={`px-2 py-1 rounded-xl text-xs font-medium ${
-                      cat.isActive !== false ? "bg-success/10 text-success" : "bg-muted/20 text-muted"
-                    }`}
+                    className={`px-2 py-1 rounded-xl text-xs font-medium ${cat.isActive !== false ? "bg-success/10 text-success" : "bg-muted/20 text-muted"
+                      }`}
                   >
                     {cat.isActive !== false ? "Active" : "Inactive"}
                   </span>

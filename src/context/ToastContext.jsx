@@ -31,7 +31,6 @@ export const ToastProvider = ({ children }) => {
   );
 };
 
-/* Toast - fixed top-right, slide-down from top, premium styling */
 const ToastContainer = ({ toasts }) => (
   <div
     className="fixed top-4 right-4 z-50 flex flex-col gap-3 max-w-sm w-full sm:max-w-md pointer-events-none px-4 sm:px-0"

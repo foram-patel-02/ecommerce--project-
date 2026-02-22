@@ -1,9 +1,6 @@
 import { useState } from "react";
 import InteractiveStarRating from "./InteractiveStarRating";
 
-/**
- * Order feedback form - rating + optional text, submit only when star or text filled
- */
 export default function OrderFeedbackForm({ orderId, userId, orderItems, onSubmit }) {
   const [rating, setRating] = useState(0);
   const [feedbackText, setFeedbackText] = useState("");

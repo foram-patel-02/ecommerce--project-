@@ -143,7 +143,6 @@ export default function Checkout() {
         </h1>
         <div className="h-px w-16 bg-gold mb-8" />
 
-        {/* Steps indicator */}
         <div className="flex items-center gap-2 mb-8">
           {STEPS.map((s, i) => (
             <div key={s.id} className="flex items-center">
